@@ -4,7 +4,8 @@
     {
       "id": "aims-spn",
       "label": "AIMS",
-      "title": "JUNO-muon-spn-v1",
+      "title": "AIMS · JUNO 散裂中子评测 v1",
+      "plot": { "x": "signal", "y": "spn" },
       "context": "模拟考试 · 97,148 个 SPN 顶点 · 100,000,000 个随机信号",
       "entryLabel": "模型",
       "primaryMetric": "spn",
@@ -12,11 +13,12 @@
         { "id": "spn", "label": "SPN 抑制率", "en": { "label": "SPN suppression" }, "direction": "desc", "digits": 3, "unit": "%" },
         { "id": "signal", "label": "信号保留率", "en": { "label": "Signal retention" }, "direction": "desc", "digits": 3, "unit": "%" }
       ],
-      "methodology": "每个模型取模拟考试中通过检查的最佳提交，按 SPN 抑制率排名。信号保留率门槛为 95%，SPN 抑制率目标为 80%。",
+      "methodology": "每个模型取模拟考试中通过检查且 SPN 抑制率最高的一次提交。信号保留率门槛为 95%，SPN 抑制率目标为 80%。",
       "en": {
+        "title": "AIMS · JUNO spallation neutron evaluation v1",
         "context": "Practice evaluation · 97,148 SPN vertices · 100,000,000 random signals",
         "entryLabel": "Model",
-        "methodology": "Models are ranked by SPN suppression on their best passing practice submission. The minimum signal retention is 95%, and the SPN suppression target is 80%."
+        "methodology": "Each model is represented by its passing practice submission with the highest SPN suppression. The minimum signal retention is 95%, and the SPN suppression target is 80%."
       },
       "results": [
         {
@@ -33,9 +35,9 @@
     },
     {
       "id": "muon-v1-4",
-      "label": "Muon Benchmark",
-      "title": "Muon Benchmark V1.4",
-      "context": "13 个 run · 105,852 个 SPN 顶点 · 100,000,000 个随机信号",
+      "label": "缪子重建评测",
+      "title": "缪子重建评测 V1.4",
+      "context": "13 个运行批次 · 105,852 个 SPN 顶点 · 100,000,000 个随机信号",
       "entryLabel": "重建方法",
       "primaryMetric": "spn",
       "report": "./reports/V1_4_comparison_amber_edwin_xmap.pdf",
@@ -44,8 +46,10 @@
         { "id": "spn", "label": "SPN 拒绝率", "en": { "label": "SPN rejection" }, "direction": "desc", "digits": 2, "unit": "%" },
         { "id": "signal", "label": "信号效率", "en": { "label": "Signal efficiency" }, "direction": "desc", "digits": 2, "unit": "%", "uncertaintyDigits": 4 }
       ],
-      "methodology": "SPN 拒绝率取 R = 2.5 m。信号效率采用 13-run triangular cut，R = 2.5 m，时间窗为 0.5 s。XMAP 与 EDWIN 的信号效率相差约 0.00043 个百分点，小于各自的蒙特卡洛标准误差。",
+      "methodology": "SPN 拒绝率取 R = 2.5 m。信号效率采用 13 个运行批次的三角形筛选条件，R = 2.5 m，时间窗为 0.5 s。XMAP 与 EDWIN 的信号效率相差约 0.00043 个百分点，小于各自的蒙特卡洛标准误差。",
       "en": {
+        "title": "Muon Benchmark V1.4",
+        "label": "Muon Benchmark",
         "context": "13 runs · 105,852 SPN vertices · 100,000,000 random signals",
         "entryLabel": "Reconstruction method",
         "methodology": "SPN rejection is evaluated at R = 2.5 m. Signal efficiency uses a triangular cut over 13 runs with R = 2.5 m and a 0.5 s time window. The signal efficiencies of XMAP and EDWIN differ by about 0.00043 percentage points, below either Monte Carlo standard error."

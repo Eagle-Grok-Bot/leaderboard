@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="AIMS 与 Muon Benchmark 的评测结果。">
+  <meta name="description" content="AIMS 与缪子重建评测的评测结果。">
   <title>评测榜单</title>
-  <link rel="stylesheet" href="./styles.css">
-  <script src="./app.js" type="module"></script>
+  <link rel="stylesheet" href="./styles.css?v=2">
+  <script src="./app.js?v=2" type="module"></script>
 </head>
 <body>
   <header class="site-header">
@@ -14,8 +14,8 @@
       <div class="header-actions">
         <a class="data-link" href="./data/results.json" data-text="data">结果 JSON</a>
         <div class="languages" role="group" aria-label="语言" data-label="language" hidden>
-          <button type="button" lang="zh-CN" data-language="zh" aria-pressed="true">中文</button>
-          <button type="button" lang="en" data-language="en" aria-pressed="false">English</button>
+          <button type="button" data-text="chinese" data-language="zh" aria-pressed="true">中文</button>
+          <button type="button" data-text="english" data-language="en" aria-pressed="false">英文（English）</button>
         </div>
       </div>
     </div>
@@ -24,7 +24,7 @@
   <section class="hero" aria-labelledby="page-title">
     <div class="shell hero-inner">
       <h1 id="page-title" data-text="heading">评测榜单</h1>
-      <p data-text="description">查看 AIMS 与 Muon Benchmark 的评分结果。</p>
+      <p data-text="description">查看 AIMS 与缪子重建评测的评分结果。</p>
     </div>
   </section>
 
@@ -32,7 +32,7 @@
     <noscript><p>请启用 JavaScript 以查看榜单。 <span lang="en">Enable JavaScript to view the leaderboard.</span></p></noscript>
     <p id="status" role="status" hidden>正在读取评测结果…</p>
     <div id="leaderboard" hidden>
-      <nav id="boards" class="boards" aria-label="评测榜单" data-label="heading"></nav>
+      <div id="boards" class="boards" role="group" aria-label="评测项目" data-label="projects"></div>
       <section class="board" aria-labelledby="board-title">
         <div class="board-header">
           <div>
@@ -41,13 +41,7 @@
           </div>
           <a id="report" class="report" data-text="report" hidden>查看原始 PDF</a>
         </div>
-        <div id="result-table" class="table-scroll" role="region" aria-label="评分结果，可横向滚动" data-label="table" tabindex="0">
-          <table aria-labelledby="board-title">
-            <thead><tr id="columns"></tr></thead>
-            <tbody id="scores"></tbody>
-          </table>
-        </div>
-        <div id="pareto" class="pareto" hidden>
+        <div id="pareto" class="pareto">
           <div class="pareto-heading">
             <h3 id="pareto-title" data-text="paretoTitle">帕累托前沿</h3>
             <span class="pareto-key" data-text="pointEstimates">点估计前沿</span>

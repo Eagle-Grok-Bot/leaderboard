@@ -131,9 +131,11 @@ main { padding-block: 26px 44px; }
   font-weight: 650;
 }
 
+.board-link { cursor: pointer; font-family: inherit; }
+
 .board-link:hover, .report:hover { border-color: #72a38e; }
 
-.board-link[aria-current="true"] {
+.board-link[aria-pressed="true"] {
   background: #164a37;
   border-color: #164a37;
   color: #fff;
@@ -172,82 +174,6 @@ h2 {
   color: var(--green);
   flex-shrink: 0;
 }
-
-.table-scroll { overflow-x: auto; }
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  text-align: left;
-  font-variant-numeric: tabular-nums;
-}
-
-th, td {
-  padding: 14px 24px;
-  border-top: 1px solid var(--line);
-}
-
-thead {
-  background: #eef4ef;
-  color: #31473e;
-  font-size: .875rem;
-}
-
-thead th { font-weight: 650; }
-
-.rank {
-  width: 84px;
-  color: var(--muted);
-  white-space: nowrap;
-}
-
-td.rank { font-weight: 650; }
-td.rank.first { color: var(--green); }
-.metric { text-align: right; }
-.primary-score { font-weight: 750; }
-.metric span { white-space: nowrap; }
-
-.sort, .entry-name {
-  border: 0;
-  padding: 0;
-  background: none;
-  color: inherit;
-  font-weight: 650;
-  text-align: inherit;
-}
-
-button.sort, button.entry-name { cursor: pointer; }
-
-.sort:hover, button.entry-name:hover {
-  color: var(--green);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-th[aria-sort] { color: var(--green); }
-
-th[aria-sort]::after {
-  content: "";
-  display: inline-block;
-  margin-inline-start: 5px;
-  border-inline: 4px solid transparent;
-  border-top: 5px solid currentColor;
-  vertical-align: middle;
-}
-
-th[aria-sort="ascending"]::after { transform: rotate(180deg); }
-
-.entry-subtitle, .uncertainty {
-  font-size: .875rem;
-  font-weight: 400;
-  color: var(--muted);
-}
-
-.entry-subtitle { display: block; margin-top: 2px; }
-.uncertainty { display: inline-block; margin-inline-start: 4px; }
-.detail-row { background: #f3f8f4; }
-.detail-row td, .empty { color: var(--muted); font-size: .875rem; }
-.score-row:hover { background: #f8fbf9; }
 
 .methodology {
   margin: 0;
@@ -420,9 +346,5 @@ th[aria-sort="ascending"]::after { transform: rotate(180deg); }
   .hero-inner { padding-block: 40px 44px; }
   .board-header, .methodology, .pareto { padding-inline: 12px; }
   .board-header { padding-block: 18px; }
-  th, td { padding: 12px 8px; }
-  .rank { width: auto; padding-inline-start: 12px; }
-  .metric:last-child { padding-inline-end: 12px; }
-  .uncertainty { display: block; margin-inline-start: 0; }
   .pareto-grid { grid-template-columns: 1.5rem minmax(0, 1fr); }
 }
