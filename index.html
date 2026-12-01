@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ParticleLab 的评测榜单，汇总 ParticleBench 和 Muon Benchmark 的结果。">
+  <title>评测榜单 · ParticleLab</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell masthead">
+      <span class="wordmark"><span class="mark" aria-hidden="true"></span>ParticleLab</span>
+      <a class="data-link" href="./data/results.json">结果 JSON</a>
+    </div>
+  </header>
+
+  <section class="hero" aria-labelledby="page-title">
+    <div class="shell hero-inner">
+      <h1 id="page-title">评测榜单</h1>
+      <p>查看 ParticleBench 与 Muon Benchmark 的评分结果。</p>
+    </div>
+  </section>
+
+  <main class="shell">
+    <noscript><p>请启用 JavaScript 以查看榜单。</p></noscript>
+    <p id="status" role="status">正在读取评测结果…</p>
+    <div id="leaderboard" hidden>
+      <nav id="boards" class="boards" aria-label="评测榜单"></nav>
+      <section class="board" aria-labelledby="board-title">
+        <div class="board-header">
+          <div>
+            <h2 id="board-title"></h2>
+            <p id="board-context" class="board-context"></p>
+          </div>
+          <a id="report" class="report" hidden>查看原始 PDF</a>
+        </div>
+        <div class="table-scroll" role="region" aria-label="评分结果，可横向滚动" tabindex="0">
+          <table aria-labelledby="board-title">
+            <thead><tr id="columns"></tr></thead>
+            <tbody id="scores"></tbody>
+          </table>
+        </div>
+        <p id="methodology" class="methodology"></p>
+      </section>
+      <p class="updated">结果快照 · <time id="updated"></time></p>
+    </div>
+  </main>
+</body>
+</html>
