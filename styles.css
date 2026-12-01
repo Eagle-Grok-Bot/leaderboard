@@ -121,7 +121,7 @@ main { padding-block: 26px 44px; }
   margin-bottom: 18px;
 }
 
-.board-link, .report {
+.board-link {
   border: 1px solid var(--line);
   border-radius: 7px;
   padding: 8px 14px;
@@ -133,7 +133,7 @@ main { padding-block: 26px 44px; }
 
 .board-link { cursor: pointer; font-family: inherit; }
 
-.board-link:hover, .report:hover { border-color: #72a38e; }
+.board-link:hover { border-color: #72a38e; }
 
 .board-link[aria-pressed="true"] {
   background: #164a37;
@@ -169,11 +169,6 @@ h2 {
 }
 
 .board-context { margin: 7px 0 0; }
-
-.report {
-  color: var(--green);
-  flex-shrink: 0;
-}
 
 .methodology {
   margin: 0;
@@ -284,23 +279,23 @@ h2 {
   cursor: pointer;
 }
 
-.pareto-frontier-point { color: var(--green); }
+.pareto-point { color: var(--result-color); }
 
 .pareto-point::before {
   content: "";
   display: block;
   margin: auto;
-  width: 7px;
-  height: 7px;
-  border: 2px solid currentColor;
-  background: #fff;
+  width: 9px;
+  height: 9px;
+  border: 1px solid #fff;
+  background: currentColor;
   border-radius: 50%;
 }
 
 .pareto-point:hover::before,
 .pareto-point[aria-pressed="true"]::before {
   background: currentColor;
-  box-shadow: 0 0 0 4px #a7dbc3;
+  box-shadow: 0 0 0 2px currentColor;
 }
 
 .pareto-point-label {
@@ -320,6 +315,38 @@ h2 {
   left: auto;
   right: calc(100% - 3px);
 }
+
+.pareto-point-label { opacity: 0; pointer-events: none; }
+.pareto-point:hover, .pareto-point:focus-visible { z-index: 1; }
+.pareto-point:hover .pareto-point-label, .pareto-point:focus-visible .pareto-point-label { opacity: 1; }
+
+.result-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 14px; }
+.legend-title { font-size: .875rem; margin-right: 2px; }
+.legend-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: white;
+  color: inherit;
+  font: inherit;
+  font-size: .875rem;
+  cursor: pointer;
+}
+.legend-entry::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--result-color);
+}
+.legend-entry[aria-pressed="true"] { border-color: var(--result-color); }
+.inline-report { padding: 16px clamp(12px, 3vw, 26px); border-top: 1px solid var(--line); }
+.inline-report h3 { margin: 0 0 12px; font-size: 1.125rem; }
+.inline-report object { display: block; width: 100%; height: min(78vh, 850px); }
+.inline-report img { display: block; width: 100%; height: auto; }
 
 .pareto-figure figcaption { margin-top: 13px; }
 

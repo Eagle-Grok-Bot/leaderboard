@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="AIMS 与缪子重建评测的评测结果。">
   <title>评测榜单</title>
-  <link rel="stylesheet" href="./styles.css?v=2">
-  <script src="./app.js?v=2" type="module"></script>
+  <link rel="stylesheet" href="./styles.css?v=3">
+  <script src="./app.js?v=3" type="module"></script>
 </head>
 <body>
   <header class="site-header">
@@ -39,7 +39,6 @@
             <h2 id="board-title"></h2>
             <p id="board-context" class="board-context"></p>
           </div>
-          <a id="report" class="report" data-text="report" hidden>查看原始 PDF</a>
         </div>
         <div id="pareto" class="pareto">
           <div class="pareto-heading">
@@ -53,6 +52,10 @@
           <div id="pareto-detail" class="pareto-detail" aria-live="polite"></div>
         </div>
         <p id="methodology" class="methodology"></p>
+        <section id="report" class="inline-report" aria-labelledby="report-title" hidden>
+          <h3 id="report-title"></h3>
+          <div id="report-pages"></div>
+        </section>
       </section>
       <p class="updated"><span data-text="snapshot">结果快照</span> · <time id="updated"></time></p>
     </div>

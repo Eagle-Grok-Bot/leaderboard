@@ -2,38 +2,6 @@
   "updated": "2026-12-01",
   "boards": [
     {
-      "id": "aims-spn",
-      "label": "AIMS",
-      "title": "AIMS · JUNO 散裂中子评测 v1",
-      "plot": { "x": "signal", "y": "spn" },
-      "context": "模拟考试 · 97,148 个 SPN 顶点 · 100,000,000 个随机信号",
-      "entryLabel": "模型",
-      "primaryMetric": "spn",
-      "metrics": [
-        { "id": "spn", "label": "SPN 抑制率", "en": { "label": "SPN suppression" }, "direction": "desc", "digits": 3, "unit": "%" },
-        { "id": "signal", "label": "信号保留率", "en": { "label": "Signal retention" }, "direction": "desc", "digits": 3, "unit": "%" }
-      ],
-      "methodology": "每个模型取模拟考试中通过检查且 SPN 抑制率最高的一次提交。信号保留率门槛为 95%，SPN 抑制率目标为 80%。",
-      "en": {
-        "title": "AIMS · JUNO spallation neutron evaluation v1",
-        "context": "Practice evaluation · 97,148 SPN vertices · 100,000,000 random signals",
-        "entryLabel": "Model",
-        "methodology": "Each model is represented by its passing practice submission with the highest SPN suppression. The minimum signal retention is 95%, and the SPN suppression target is 80%."
-      },
-      "results": [
-        {
-          "name": "Kimi K3.1 Pro",
-          "subtitle": "Claude Code · 第 1 次提交",
-          "values": { "spn": 74.92382756, "signal": 98.781089 },
-          "detail": "CD 电荷加权 PCA。抑制 72,787 / 97,148 个 SPN 顶点，保留 98,781,089 / 100,000,000 个随机信号。",
-          "en": {
-            "subtitle": "Claude Code · Submission 1",
-            "detail": "CD charge-weighted PCA. Suppressed 72,787 of 97,148 SPN vertices and retained 98,781,089 of 100,000,000 random signals."
-          }
-        }
-      ]
-    },
-    {
       "id": "muon-v1-4",
       "label": "缪子重建评测",
       "title": "缪子重建评测 V1.4",
@@ -41,6 +9,7 @@
       "entryLabel": "重建方法",
       "primaryMetric": "spn",
       "report": "./reports/V1_4_comparison_amber_edwin_xmap.pdf",
+      "reportPages": ["./reports/v1-4-page-1.png", "./reports/v1-4-page-2.png"],
       "plot": { "x": "signal", "y": "spn" },
       "metrics": [
         { "id": "spn", "label": "SPN 拒绝率", "en": { "label": "SPN rejection" }, "direction": "desc", "digits": 2, "unit": "%" },
@@ -57,6 +26,7 @@
       "results": [
         {
           "name": "XMAP",
+          "color": "#007765",
           "values": { "spn": 84.411253, "signal": 98.345457 },
           "uncertainties": { "signal": 0.00127560491 },
           "detail": "拒绝 89,351 / 105,852 个 SPN 顶点，保留 98,345,457 / 100,000,000 个随机信号。",
@@ -66,6 +36,7 @@
         },
         {
           "name": "EDWIN",
+          "color": "#0066a6",
           "values": { "spn": 80.222386, "signal": 98.345885 },
           "uncertainties": { "signal": 0.00127544268 },
           "detail": "拒绝 84,917 / 105,852 个 SPN 顶点，保留 98,345,885 / 100,000,000 个随机信号。",
@@ -75,11 +46,45 @@
         },
         {
           "name": "AMBER",
+          "color": "#ae5000",
           "values": { "spn": 80.044780, "signal": 98.446602 },
           "uncertainties": { "signal": 0.00123663558 },
           "detail": "拒绝 84,729 / 105,852 个 SPN 顶点，保留 98,446,602 / 100,000,000 个随机信号。",
           "en": {
             "detail": "Rejected 84,729 of 105,852 SPN vertices and retained 98,446,602 of 100,000,000 random signals."
+          }
+        }
+      ]
+    },
+    {
+      "id": "aims-spn",
+      "label": "AIMS",
+      "title": "AIMS · JUNO 散裂中子评测 v1",
+      "plot": { "x": "signal", "y": "spn", "referenceBoard": "muon-v1-4" },
+      "context": "AIMS 模拟考试使用 97,148 个 SPN 顶点，缪子重建参考方法使用 105,852 个。两组各使用 1 亿个随机信号。",
+      "entryLabel": "模型",
+      "primaryMetric": "spn",
+      "metrics": [
+        { "id": "spn", "label": "SPN 抑制率", "en": { "label": "SPN suppression" }, "direction": "desc", "digits": 3, "unit": "%" },
+        { "id": "signal", "label": "信号保留率", "en": { "label": "Signal retention" }, "direction": "desc", "digits": 3, "unit": "%" }
+      ],
+      "methodology": "每个模型取模拟考试中通过检查且 SPN 抑制率最高的一次提交。信号保留率门槛为 95%，SPN 抑制率目标为 80%。",
+      "en": {
+        "title": "AIMS · JUNO spallation neutron evaluation v1",
+        "context": "The AIMS practice evaluation uses 97,148 SPN vertices and the Muon Benchmark references use 105,852. Each evaluation uses 100,000,000 random signals.",
+        "entryLabel": "Model",
+        "methodology": "Each model is represented by its passing practice submission with the highest SPN suppression. The minimum signal retention is 95%, and the SPN suppression target is 80%."
+      },
+      "results": [
+        {
+          "name": "Kimi K3.1 Pro",
+          "color": "#83378e",
+          "subtitle": "Claude Code · 第 1 次提交",
+          "values": { "spn": 74.92382756, "signal": 98.781089 },
+          "detail": "CD 电荷加权 PCA。抑制 72,787 / 97,148 个 SPN 顶点，保留 98,781,089 / 100,000,000 个随机信号。",
+          "en": {
+            "subtitle": "Claude Code · Submission 1",
+            "detail": "CD charge-weighted PCA. Suppressed 72,787 of 97,148 SPN vertices and retained 98,781,089 of 100,000,000 random signals."
           }
         }
       ]

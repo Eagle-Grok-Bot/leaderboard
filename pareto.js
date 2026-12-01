@@ -63,7 +63,12 @@ export function renderPareto(container, points, options) {
     element("p", "pareto-axis-x", options.xLabel),
   );
 
-  let selectedButton;
+  const legend = element("div", "result-legend");
+  legend.setAttribute("role", "group");
+  legend.setAttribute("aria-label", options.legend);
+  legend.append(element("strong", "legend-title", options.legend));
+  container.append(legend);
+  let selectedControls = [];
   for (const point of [...points].sort((first, second) => first.name.localeCompare(second.name))) {
     const button = element("button", "pareto-point");
     button.type = "button";
@@ -71,17 +76,23 @@ export function renderPareto(container, points, options) {
     button.style.left = `${100 * x.position(point.x)}%`;
     button.style.bottom = `${100 * y.position(point.y)}%`;
     button.classList.toggle("pareto-point-right", x.position(point.x) > 0.7);
-    button.classList.toggle("pareto-frontier-point", frontier.includes(point));
-    button.setAttribute("aria-controls", "pareto-detail");
+    const key = element("button", "legend-entry", point.legendLabel);
+    key.type = "button";
+    legend.append(key);
+    const controls = [button, key];
     const selected = point.result === options.selected;
-    button.setAttribute("aria-pressed", String(selected));
-    if (selected) selectedButton = button;
-    button.addEventListener("click", () => {
-      selectedButton?.setAttribute("aria-pressed", "false");
-      button.setAttribute("aria-pressed", "true");
-      selectedButton = button;
-      options.onSelect(point.result);
-    });
+    if (selected) selectedControls = controls;
+    for (const control of controls) {
+      control.style.setProperty("--result-color", point.color ?? "#086345");
+      control.setAttribute("aria-controls", "pareto-detail");
+      control.setAttribute("aria-pressed", String(selected));
+      control.addEventListener("click", () => {
+        for (const previous of selectedControls) previous.setAttribute("aria-pressed", "false");
+        for (const current of controls) current.setAttribute("aria-pressed", "true");
+        selectedControls = controls;
+        options.onSelect(point.result);
+      });
+    }
     plot.append(button);
   }
 
