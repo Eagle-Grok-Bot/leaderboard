@@ -36,24 +36,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   min-height: 65px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.wordmark {
-  display: inline-flex;
-  align-items: center;
-  gap: 11px;
-  font-weight: 750;
-  letter-spacing: -.025em;
-}
-
-.mark {
-  width: 17px;
-  height: 17px;
-  background: repeating-linear-gradient(135deg, #83e8b7 0 2px, transparent 2px 4px);
-  border: 1px solid #83e8b7;
-  border-radius: 4px;
+  justify-content: flex-end;
 }
 
 .data-link {
@@ -178,7 +161,7 @@ h2 {
   overflow-wrap: anywhere;
 }
 
-.board-context, .methodology, .updated {
+.board-context, .methodology, .updated, .pareto-figure figcaption {
   font-size: .875rem;
   color: var(--muted);
 }
@@ -274,13 +257,172 @@ th[aria-sort="ascending"]::after { transform: rotate(180deg); }
 
 .updated { margin: 15px 0 0; }
 
+.pareto {
+  padding: 20px 26px;
+  border-top: 1px solid var(--line);
+}
+
+.pareto-heading {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 20px;
+}
+
+.pareto-heading h3 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.pareto-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--green);
+  font-size: .875rem;
+}
+
+.pareto-key::before {
+  content: "";
+  width: 22px;
+  border-top: 2px dashed currentColor;
+}
+
+.pareto-figure { margin: 14px 0 0; }
+
+.pareto-axis-x, .pareto-axis-y {
+  margin: 0;
+  color: #31473e;
+  font-size: .875rem;
+  font-weight: 650;
+}
+
+.pareto-axis-y { margin-bottom: 12px; }
+.pareto-axis-x { text-align: center; }
+
+.pareto-grid {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  grid-template-rows: clamp(225px, 36vw, 370px) 2rem;
+  column-gap: 7px;
+  margin-inline-end: 22px;
+}
+
+.pareto-points {
+  position: relative;
+  outline: 1px solid #b8c9bf;
+  background: #f5faf6;
+}
+
+.pareto-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.pareto-ticks {
+  position: relative;
+  color: var(--muted);
+  font-size: .875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.pareto-ticks-x { grid-column-start: 2; }
+.pareto-ticks span { position: absolute; }
+
+.pareto-ticks-x span {
+  top: 6px;
+  left: var(--tick);
+  transform: translateX(-50%);
+}
+
+.pareto-ticks-y span {
+  right: 0;
+  bottom: var(--tick);
+  transform: translateY(50%);
+}
+
+.pareto-point {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  transform: translate(-50%, 50%);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.pareto-frontier-point { color: var(--green); }
+
+.pareto-point::before {
+  content: "";
+  display: block;
+  margin: auto;
+  width: 7px;
+  height: 7px;
+  border: 2px solid currentColor;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.pareto-point:hover::before,
+.pareto-point[aria-pressed="true"]::before {
+  background: currentColor;
+  box-shadow: 0 0 0 4px #a7dbc3;
+}
+
+.pareto-point-label {
+  position: absolute;
+  top: 50%;
+  left: calc(100% - 3px);
+  padding: 0 4px;
+  border-radius: 3px;
+  transform: translateY(-50%);
+  background: #f5faf6;
+  font-size: .875rem;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.pareto-point-right .pareto-point-label {
+  left: auto;
+  right: calc(100% - 3px);
+}
+
+.pareto-figure figcaption { margin-top: 13px; }
+
+.pareto-detail {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #f5f8f6;
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.pareto-detail strong, .pareto-values {
+  color: #172923;
+  font-variant-numeric: tabular-nums;
+}
+
+.pareto-detail p { margin: 0; }
+.pareto-detail .pareto-values { margin-block: 3px; }
+
 @media (max-width: 620px) {
   .shell { width: calc(100% - 32px); }
   .hero-inner { padding-block: 40px 44px; }
-  .board-header, .methodology { padding-inline: 12px; }
+  .board-header, .methodology, .pareto { padding-inline: 12px; }
   .board-header { padding-block: 18px; }
   th, td { padding: 12px 8px; }
   .rank { width: auto; padding-inline-start: 12px; }
   .metric:last-child { padding-inline-end: 12px; }
   .uncertainty { display: block; margin-inline-start: 0; }
+  .pareto-grid { grid-template-columns: 1.5rem minmax(0, 1fr); }
 }

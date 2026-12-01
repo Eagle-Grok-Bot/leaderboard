@@ -1,8 +1,12 @@
+import { renderPareto } from "./pareto.js";
+
 const statusMessage = document.querySelector("#status");
 const leaderboard = document.querySelector("#leaderboard");
 const navigation = document.querySelector("#boards");
 const columns = document.querySelector("#columns");
 const scores = document.querySelector("#scores");
+const table = document.querySelector("#result-table");
+const pareto = document.querySelector("#pareto");
 const languages = document.querySelector(".languages");
 const preferenceKey = "leaderboard-language";
 
@@ -11,7 +15,6 @@ const copy = {
     locale: "zh-CN",
     heading: "评测榜单",
     description: "查看 AIMS 与 Muon Benchmark 的评分结果。",
-    metadata: "ParticleLab 的评测榜单，汇总 AIMS 和 Muon Benchmark 的结果。",
     data: "结果 JSON",
     language: "语言",
     table: "评分结果，可横向滚动",
@@ -22,12 +25,15 @@ const copy = {
     loading: "正在读取评测结果…",
     fileError: "请通过 HTTP 服务器打开此页面，以读取结果 JSON。",
     loadError: "无法读取评测结果，请刷新页面重试。",
+    paretoTitle: "帕累托前沿",
+    pointEstimates: "点估计前沿",
+    paretoCaption: "两轴均越高越好。连线连接帕累托前沿上的点估计，横向误差条表示信号效率的蒙特卡洛标准误差（±1 SE）。",
+    chooseMethod: "选择图中的方法，查看具体数值。",
   },
   en: {
     locale: "en",
     heading: "Benchmark Leaderboard",
     description: "View evaluation results from AIMS and Muon Benchmark.",
-    metadata: "ParticleLab's leaderboard for AIMS and Muon Benchmark results.",
     data: "Results JSON",
     language: "Language",
     table: "Scores, scroll horizontally if needed",
@@ -38,6 +44,10 @@ const copy = {
     loading: "Loading evaluation results…",
     fileError: "Open this page through an HTTP server to load the results JSON.",
     loadError: "Unable to load evaluation results. Refresh to try again.",
+    paretoTitle: "Pareto frontier",
+    pointEstimates: "Point-estimate frontier",
+    paretoCaption: "Higher is better on both axes. The line connects Pareto-optimal point estimates. Horizontal bars show ±1 Monte Carlo standard error for signal efficiency.",
+    chooseMethod: "Select a method on the chart to see its values.",
   },
 };
 
@@ -56,8 +66,8 @@ function localized(item, field, language) {
 function translatePage(language, statusKey) {
   const text = copy[language];
   document.documentElement.lang = text.locale;
-  document.title = `${text.heading} · ParticleLab`;
-  document.querySelector('meta[name="description"]').content = text.metadata;
+  document.title = text.heading;
+  document.querySelector('meta[name="description"]').content = text.description;
   for (const node of document.querySelectorAll("[data-text]")) {
     node.textContent = text[node.dataset.text];
   }
@@ -82,14 +92,18 @@ function compareBy(metric, direction) {
   return (first, second) => sign * (first.values[metric.id] - second.values[metric.id]);
 }
 
-function showBoard(board, language, view = { expanded: new Set() }) {
+function showBoard(board, language) {
   document.querySelector("#board-title").textContent = localized(board, "title", language);
   document.querySelector("#board-context").textContent = localized(board, "context", language);
   document.querySelector("#methodology").textContent = localized(board, "methodology", language);
   const report = document.querySelector("#report");
   report.hidden = !board.report;
   if (board.report) report.href = board.report;
+  table.hidden = Boolean(board.plot);
+  pareto.hidden = !board.plot;
+}
 
+function showTable(board, language, view) {
   const primary = board.metrics.find((metric) => metric.id === board.primaryMetric);
   const compareRank = compareBy(primary, primary.direction);
   const ranked = [...board.results].sort(compareRank);
@@ -192,7 +206,53 @@ function showBoard(board, language, view = { expanded: new Set() }) {
     headers.set(metric, header);
   }
   renderRows();
-  return view;
+}
+
+function showPareto(board, language, view) {
+  const text = copy[language];
+  const x = board.metrics.find((metric) => metric.id === board.plot.x);
+  const y = board.metrics.find((metric) => metric.id === board.plot.y);
+  const xLabel = localized(x, "label", language);
+  const yLabel = localized(y, "label", language);
+  document.querySelector("#pareto-caption").textContent = text.paretoCaption;
+  const detail = document.querySelector("#pareto-detail");
+
+  function showDetail(result) {
+    view.selected = result;
+    if (!result) {
+      detail.replaceChildren(element("p", "", text.chooseMethod));
+      return;
+    }
+    const uncertainty = result.uncertainties?.[x.id];
+    const signal = `${result.values[x.id].toFixed(6)}${x.unit}`;
+    const error = Number.isFinite(uncertainty)
+      ? ` ± ${uncertainty.toFixed(x.uncertaintyDigits)}${x.unit}`
+      : "";
+    const spn = `${result.values[y.id].toFixed(y.digits)}${y.unit}`;
+    detail.replaceChildren(
+      element("strong", "", result.name),
+      element("p", "pareto-values", `${xLabel} ${signal}${error} · ${yLabel} ${spn}`),
+      element("p", "", localized(result, "detail", language)),
+    );
+  }
+
+  showDetail(view.selected);
+  const points = board.results.map((result) => ({
+    name: result.name,
+    x: result.values[x.id],
+    y: result.values[y.id],
+    xError: result.uncertainties?.[x.id] ?? 0,
+    result,
+  }));
+  return renderPareto(document.querySelector("#pareto-plot"), points, {
+    xLabel: `${xLabel} (${x.unit})`,
+    yLabel: `${yLabel} (${y.unit})`,
+    xDirection: x.direction,
+    yDirection: y.direction,
+    selected: view.selected,
+    onSelect: showDetail,
+    empty: text.empty,
+  });
 }
 
 async function load() {
@@ -231,15 +291,26 @@ async function load() {
 
     let activeBoard;
     let view;
+    let stopPlot;
     selectBoard = () => {
       const id = location.hash.slice(1);
-      const board = data.boards.find((candidate) => candidate.id === id || candidate.aliases?.includes(id))
-        ?? data.boards[0];
+      const board = data.boards.find((candidate) => candidate.id === id) ?? data.boards[0];
+      if (id && id !== board.id) history.replaceState(history.state, "", `#${board.id}`);
       for (const [key, link] of links) {
         if (key === board.id) link.setAttribute("aria-current", "true");
         else link.removeAttribute("aria-current");
       }
-      view = showBoard(board, language, board === activeBoard ? view : undefined);
+      if (board !== activeBoard) view = { expanded: new Set() };
+      stopPlot?.();
+      showBoard(board, language);
+      if (board.plot) {
+        columns.replaceChildren();
+        scores.replaceChildren();
+        stopPlot = showPareto(board, language, view);
+      } else {
+        stopPlot = undefined;
+        showTable(board, language, view);
+      }
       activeBoard = board;
     };
 
