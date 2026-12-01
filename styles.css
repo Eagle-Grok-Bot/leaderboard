@@ -183,49 +183,31 @@ h2 {
   border-top: 1px solid var(--line);
 }
 
-.pareto-heading {
+.aims-intro {
   display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 6px 20px;
+  gap: clamp(12px, 2vw, 24px);
+  padding: 20px clamp(12px, 3vw, 26px) 0;
 }
+.aims-intro img { width: clamp(68px, 10vw, 112px); height: auto; flex: none; }
+.aims-intro p { max-width: 48ch; margin: 0; font-size: clamp(1rem, 2vw, 1.35rem); }
 
-.pareto-heading h3 {
-  margin: 0;
-  font-size: 1.125rem;
-}
-
-.pareto-key {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--green);
-  font-size: .875rem;
-}
-
-.pareto-key::before {
-  content: "";
-  width: 22px;
-  border-top: 2px dashed currentColor;
-}
-
-.pareto-figure { margin: 14px 0 0; }
+.pareto-figure { margin: 0; }
 
 .pareto-axis-x, .pareto-axis-y {
   margin: 0;
   color: #31473e;
-  font-size: .875rem;
+  font-size: 1rem;
   font-weight: 650;
 }
 
-.pareto-axis-y { margin-bottom: 12px; }
-.pareto-axis-x { text-align: center; }
+.pareto-axis-y { grid-area: 1 / 1; place-self: center; width: max-content; transform: rotate(-90deg); }
+.pareto-axis-x { grid-column: 3; text-align: center; }
 
 .pareto-grid {
   display: grid;
-  grid-template-columns: 2rem minmax(0, 1fr);
-  grid-template-rows: clamp(225px, 36vw, 370px) 2rem;
+  grid-template-columns: 1.6rem 2.3rem minmax(0, 1fr);
+  grid-template-rows: clamp(260px, 36vw, 390px) 2.25rem auto;
   column-gap: 7px;
   margin-inline-end: 22px;
 }
@@ -247,11 +229,11 @@ h2 {
 .pareto-ticks {
   position: relative;
   color: var(--muted);
-  font-size: .875rem;
+  font-size: 1rem;
   font-variant-numeric: tabular-nums;
 }
 
-.pareto-ticks-x { grid-column-start: 2; }
+.pareto-ticks-x { grid-column: 3; }
 .pareto-ticks span { position: absolute; }
 
 .pareto-ticks-x span {
@@ -285,8 +267,8 @@ h2 {
   content: "";
   display: block;
   margin: auto;
-  width: 9px;
-  height: 9px;
+  width: 16px;
+  height: 16px;
   border: 1px solid #fff;
   background: currentColor;
   border-radius: 50%;
@@ -298,30 +280,23 @@ h2 {
   box-shadow: 0 0 0 2px currentColor;
 }
 
-.pareto-point-label {
+.plot-tooltip {
   position: absolute;
-  top: 50%;
-  left: calc(100% - 3px);
-  padding: 0 4px;
-  border-radius: 3px;
-  transform: translateY(-50%);
-  background: #f5faf6;
-  font-size: .875rem;
-  font-weight: 750;
-  white-space: nowrap;
+  z-index: 2;
+  max-width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: #172923;
+  box-shadow: 0 2px 10px #173b2926;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
 }
-
-.pareto-point-right .pareto-point-label {
-  left: auto;
-  right: calc(100% - 3px);
-}
-
-.pareto-point-label { opacity: 0; pointer-events: none; }
-.pareto-point:hover, .pareto-point:focus-visible { z-index: 1; }
-.pareto-point:hover .pareto-point-label, .pareto-point:focus-visible .pareto-point-label { opacity: 1; }
+.plot-tooltip span, .plot-tooltip strong { display: block; }
 
 .result-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 14px; }
-.legend-title { font-size: .875rem; margin-right: 2px; }
+.legend-title { font-size: 1rem; margin-right: 2px; }
 .legend-entry {
   display: inline-flex;
   align-items: center;
@@ -332,13 +307,13 @@ h2 {
   background: white;
   color: inherit;
   font: inherit;
-  font-size: .875rem;
+  font-size: 1rem;
   cursor: pointer;
 }
 .legend-entry::before {
   content: "";
-  width: 10px;
-  height: 10px;
+  width: 13px;
+  height: 13px;
   border-radius: 50%;
   background: var(--result-color);
 }
@@ -348,7 +323,7 @@ h2 {
 .inline-report object { display: block; width: 100%; height: min(78vh, 850px); }
 .inline-report img { display: block; width: 100%; height: auto; }
 
-.pareto-figure figcaption { margin-top: 13px; }
+.pareto-figure figcaption { margin-top: 13px; font-size: 1rem; }
 
 .pareto-detail {
   margin-top: 14px;
@@ -357,7 +332,7 @@ h2 {
   border-radius: 7px;
   background: #f5f8f6;
   color: var(--muted);
-  font-size: .875rem;
+  font-size: 1rem;
 }
 
 .pareto-detail strong, .pareto-values {
@@ -373,5 +348,5 @@ h2 {
   .hero-inner { padding-block: 40px 44px; }
   .board-header, .methodology, .pareto { padding-inline: 12px; }
   .board-header { padding-block: 18px; }
-  .pareto-grid { grid-template-columns: 1.5rem minmax(0, 1fr); }
+  .pareto-grid { grid-template-columns: 1.3rem 1.7rem minmax(0, 1fr); }
 }

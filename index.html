@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="AIMS 与缪子重建评测的评测结果。">
   <title>评测榜单</title>
-  <link rel="stylesheet" href="./styles.css?v=3">
-  <script src="./app.js?v=3" type="module"></script>
+  <link rel="stylesheet" href="./styles.css?v=4">
+  <script src="./app.js?v=4" type="module"></script>
 </head>
 <body>
   <header class="site-header">
@@ -34,6 +34,10 @@
     <div id="leaderboard" hidden>
       <div id="boards" class="boards" role="group" aria-label="评测项目" data-label="projects"></div>
       <section class="board" aria-labelledby="board-title">
+        <div id="aims-intro" class="aims-intro" hidden>
+          <img src="./assets/aims-logo.png" width="1254" height="1254" alt="AIMS">
+          <p lang="en"><strong>AIMS</strong> (Artificial Intelligence for Muon-induced Background Suppression)</p>
+        </div>
         <div class="board-header">
           <div>
             <h2 id="board-title"></h2>
@@ -41,11 +45,7 @@
           </div>
         </div>
         <div id="pareto" class="pareto">
-          <div class="pareto-heading">
-            <h3 id="pareto-title" data-text="paretoTitle">帕累托前沿</h3>
-            <span class="pareto-key" data-text="pointEstimates">点估计前沿</span>
-          </div>
-          <figure class="pareto-figure" aria-labelledby="pareto-title">
+          <figure class="pareto-figure" aria-labelledby="board-title">
             <div id="pareto-plot"></div>
             <figcaption id="pareto-caption"></figcaption>
           </figure>

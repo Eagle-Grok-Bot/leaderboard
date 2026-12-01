@@ -56,12 +56,13 @@ export function renderPareto(container, points, options) {
   const canvas = element("canvas", "pareto-lines");
   canvas.setAttribute("aria-hidden", "true");
   plot.append(canvas);
-  chart.append(tickLabels(y, "y"), plot, tickLabels(x, "x"));
-  container.replaceChildren(
-    element("p", "pareto-axis-y", options.yLabel),
-    chart,
-    element("p", "pareto-axis-x", options.xLabel),
-  );
+  chart.append(element("p", "pareto-axis-y", options.yLabel), tickLabels(y, "y"),
+    plot, tickLabels(x, "x"), element("p", "pareto-axis-x", options.xLabel));
+  container.replaceChildren(chart);
+  const tooltip = element("div", "plot-tooltip");
+  tooltip.hidden = true;
+  tooltip.setAttribute("aria-hidden", "true");
+  plot.append(tooltip);
 
   const legend = element("div", "result-legend");
   legend.setAttribute("role", "group");
@@ -72,26 +73,48 @@ export function renderPareto(container, points, options) {
   for (const point of [...points].sort((first, second) => first.name.localeCompare(second.name))) {
     const button = element("button", "pareto-point");
     button.type = "button";
-    button.append(element("span", "pareto-point-label", point.name));
+    button.setAttribute("aria-label", [point.legendLabel, ...point.readings].join(", "));
     button.style.left = `${100 * x.position(point.x)}%`;
     button.style.bottom = `${100 * y.position(point.y)}%`;
-    button.classList.toggle("pareto-point-right", x.position(point.x) > 0.7);
     const key = element("button", "legend-entry", point.legendLabel);
     key.type = "button";
     legend.append(key);
     const controls = [button, key];
     const selected = point.result === options.selected;
     if (selected) selectedControls = controls;
+    function select() {
+      for (const previous of selectedControls) previous.setAttribute("aria-pressed", "false");
+      for (const current of controls) current.setAttribute("aria-pressed", "true");
+      selectedControls = controls;
+      options.onSelect(point.result);
+    }
+
+    function showTooltip() {
+      select();
+      tooltip.replaceChildren(element("strong", "", point.legendLabel),
+        ...point.readings.map((reading) => element("span", "", reading)));
+      tooltip.hidden = false;
+      const px = plot.clientWidth * x.position(point.x);
+      const py = plot.clientHeight * (1 - y.position(point.y));
+      tooltip.style.left = `${Math.max(0, Math.min(px - tooltip.offsetWidth / 2, plot.clientWidth - tooltip.offsetWidth))}px`;
+      tooltip.style.top = `${py > tooltip.offsetHeight + 14 ? py - tooltip.offsetHeight - 14 : py + 14}px`;
+    }
+
+    button.addEventListener("pointerenter", (event) => {
+      if (event.pointerType !== "touch") showTooltip();
+    });
+    button.addEventListener("focus", showTooltip);
+    for (const event of ["pointerleave", "blur"]) {
+      button.addEventListener(event, () => { tooltip.hidden = true; });
+    }
+    button.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") tooltip.hidden = true;
+    });
     for (const control of controls) {
       control.style.setProperty("--result-color", point.color ?? "#086345");
       control.setAttribute("aria-controls", "pareto-detail");
       control.setAttribute("aria-pressed", String(selected));
-      control.addEventListener("click", () => {
-        for (const previous of selectedControls) previous.setAttribute("aria-pressed", "false");
-        for (const current of controls) current.setAttribute("aria-pressed", "true");
-        selectedControls = controls;
-        options.onSelect(point.result);
-      });
+      control.addEventListener("click", select);
     }
     plot.append(button);
   }

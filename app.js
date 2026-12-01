@@ -1,4 +1,4 @@
-import { renderPareto } from "./pareto.js?v=3";
+import { renderPareto } from "./pareto.js?v=4";
 
 const statusMessage = document.querySelector("#status");
 const leaderboard = document.querySelector("#leaderboard");
@@ -22,12 +22,8 @@ const copy = {
     loading: "正在读取评测结果…",
     fileError: "请通过 HTTP 服务器打开此页面，以读取结果 JSON。",
     loadError: "无法读取评测结果，请刷新页面重试。",
-    paretoTitle: "帕累托前沿",
-    pointEstimates: "点估计前沿",
-    paretoCaption: "两轴均越高越好。虚线连接帕累托前沿上的点。",
+    paretoCaption: "两轴均越高越好。",
     legend: "图例",
-    referenceCaption: "虚线表示图中各点估计的帕累托前沿。各方法的评测样本见图例和详情。",
-    singlePoint: "当前只有一个结果，帕累托前沿由这个点构成。两轴均越高越好。",
     errorBars: "横向误差条表示信号效率的蒙特卡洛标准误差（±1 SE）。",
   },
   en: {
@@ -45,12 +41,8 @@ const copy = {
     loading: "Loading evaluation results…",
     fileError: "Open this page through an HTTP server to load the results JSON.",
     loadError: "Unable to load evaluation results. Refresh to try again.",
-    paretoTitle: "Pareto frontier",
-    pointEstimates: "Point-estimate frontier",
-    paretoCaption: "Higher is better on both axes. The dashed line connects Pareto-optimal points.",
+    paretoCaption: "Higher is better on both axes.",
     legend: "Legend",
-    referenceCaption: "The dashed line connects the Pareto-optimal estimates across the displayed samples. The legend and details identify each evaluation.",
-    singlePoint: "The only evaluated result forms a one-point Pareto frontier. Higher is better on both axes.",
     errorBars: "Horizontal bars show ±1 Monte Carlo standard error for signal efficiency.",
   },
 };
@@ -92,6 +84,7 @@ function element(tag, className, label) {
 }
 
 function showBoard(board, language) {
+  document.querySelector("#aims-intro").hidden = board.id !== "aims-spn";
   document.querySelector("#board-title").textContent = localized(board, "title", language);
   document.querySelector("#board-context").textContent = localized(board, "context", language);
   document.querySelector("#methodology").textContent = localized(board, "methodology", language);
@@ -149,18 +142,11 @@ function showPareto(board, referenceBoard, language, view) {
     legendLabel: referenceBoard ? result.name + " · " + localized(source, "label", language) : result.name,
   })));
   const hasErrors = points.some((point) => point.xError > 0);
-  const caption = referenceBoard ? text.referenceCaption : (points.length === 1 ? text.singlePoint : text.paretoCaption);
-  document.querySelector("#pareto-caption").textContent = hasErrors ? caption + " " + text.errorBars : caption;
-  document.querySelector(".pareto-key").hidden = points.length < 2;
+  document.querySelector("#pareto-caption").textContent = hasErrors ? text.paretoCaption + " " + text.errorBars : text.paretoCaption;
   const detail = document.querySelector("#pareto-detail");
 
-  function showDetail(result) {
-    view.selected = result;
-    if (!result) {
-      detail.replaceChildren();
-      return;
-    }
-    const source = points.find((point) => point.result === result).source;
+  for (const point of points) {
+    const { source, result } = point;
     const sourceX = source.metrics.find((metric) => metric.id === x.id);
     const sourceY = source.metrics.find((metric) => metric.id === y.id);
     const uncertainty = result.uncertainties?.[x.id];
@@ -169,10 +155,20 @@ function showPareto(board, referenceBoard, language, view) {
       ? ` ± ${uncertainty.toFixed(sourceX.uncertaintyDigits)}${x.unit}`
       : "";
     const spn = `${result.values[y.id].toFixed(sourceY.digits)}${y.unit}`;
+    point.readings = [`${xLabel} ${signal}${error}`, `${yLabel} ${spn}`];
+  }
+
+  function showDetail(result) {
+    view.selected = result;
+    if (!result) {
+      detail.replaceChildren();
+      return;
+    }
+    const { source, readings } = points.find((point) => point.result === result);
     detail.replaceChildren(
       element("strong", "", result.name + " · " + localized(source, "title", language)),
       ...(result.subtitle ? [element("p", "", localized(result, "subtitle", language))] : []),
-      element("p", "pareto-values", `${xLabel} ${signal}${error} · ${yLabel} ${spn}`),
+      element("p", "pareto-values", readings.join(" · ")),
       element("p", "", localized(result, "detail", language)),
     );
   }
@@ -217,7 +213,7 @@ async function load() {
   }
 
   try {
-    const response = await fetch("./data/results.json?v=3", { cache: "no-cache" });
+    const response = await fetch("./data/results.json?v=4", { cache: "no-cache" });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     const updated = document.querySelector("#updated");
@@ -249,7 +245,7 @@ async function load() {
       showBoard(activeBoard, language);
       const reference = data.boards.find((board) => board.id === activeBoard.plot.referenceBoard);
       stopPlot = showPareto(activeBoard, reference, language, view);
-      showReport(activeBoard.report ? activeBoard : reference, language);
+      showReport(activeBoard, language);
     };
     selectBoard();
     statusMessage.hidden = true;
