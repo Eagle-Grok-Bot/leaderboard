@@ -64,6 +64,39 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 
 .data-link:hover { color: #fff; }
 
+.header-actions, .languages {
+  display: flex;
+  align-items: center;
+}
+
+.header-actions { gap: clamp(10px, 3vw, 22px); }
+
+.languages {
+  padding: 2px;
+  border: 1px solid #546e61;
+  border-radius: 6px;
+}
+
+.languages button {
+  min-height: 30px;
+  padding: 3px 8px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: #b9d0c5;
+  cursor: pointer;
+  font-size: .875rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.languages button:hover { color: #fff; }
+
+.languages button[aria-pressed="true"] {
+  background: #d5f3e4;
+  color: #164a37;
+}
+
 .hero {
   isolation: isolate;
   position: relative;

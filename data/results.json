@@ -2,23 +2,33 @@
   "updated": "2026-12-01",
   "boards": [
     {
-      "id": "particlebench-spn",
-      "label": "ParticleBench",
+      "id": "aims-spn",
+      "aliases": ["particlebench-spn"],
+      "label": "AIMS",
       "title": "JUNO-muon-spn-v1",
       "context": "模拟考试 · 97,148 个 SPN 顶点 · 100,000,000 个随机信号",
       "entryLabel": "模型",
       "primaryMetric": "spn",
       "metrics": [
-        { "id": "spn", "label": "SPN 抑制率", "direction": "desc", "digits": 3, "unit": "%" },
-        { "id": "signal", "label": "信号保留率", "direction": "desc", "digits": 3, "unit": "%" }
+        { "id": "spn", "label": "SPN 抑制率", "en": { "label": "SPN suppression" }, "direction": "desc", "digits": 3, "unit": "%" },
+        { "id": "signal", "label": "信号保留率", "en": { "label": "Signal retention" }, "direction": "desc", "digits": 3, "unit": "%" }
       ],
       "methodology": "每个模型取模拟考试中通过检查的最佳提交，按 SPN 抑制率排名。信号保留率门槛为 95%，SPN 抑制率目标为 80%。",
+      "en": {
+        "context": "Practice evaluation · 97,148 SPN vertices · 100,000,000 random signals",
+        "entryLabel": "Model",
+        "methodology": "Models are ranked by SPN suppression on their best passing practice submission. The minimum signal retention is 95%, and the SPN suppression target is 80%."
+      },
       "results": [
         {
           "name": "Kimi K3.1 Pro",
           "subtitle": "Claude Code · 第 1 次提交",
           "values": { "spn": 74.92382756, "signal": 98.781089 },
-          "detail": "CD 电荷加权 PCA。抑制 72,787 / 97,148 个 SPN 顶点，保留 98,781,089 / 100,000,000 个随机信号。"
+          "detail": "CD 电荷加权 PCA。抑制 72,787 / 97,148 个 SPN 顶点，保留 98,781,089 / 100,000,000 个随机信号。",
+          "en": {
+            "subtitle": "Claude Code · Submission 1",
+            "detail": "CD charge-weighted PCA. Suppressed 72,787 of 97,148 SPN vertices and retained 98,781,089 of 100,000,000 random signals."
+          }
         }
       ]
     },
@@ -31,28 +41,42 @@
       "primaryMetric": "spn",
       "report": "./reports/V1_4_comparison_amber_edwin_xmap.pdf",
       "metrics": [
-        { "id": "spn", "label": "SPN 拒绝率", "direction": "desc", "digits": 2, "unit": "%" },
-        { "id": "signal", "label": "信号效率", "direction": "desc", "digits": 2, "unit": "%", "uncertaintyDigits": 4 }
+        { "id": "spn", "label": "SPN 拒绝率", "en": { "label": "SPN rejection" }, "direction": "desc", "digits": 2, "unit": "%" },
+        { "id": "signal", "label": "信号效率", "en": { "label": "Signal efficiency" }, "direction": "desc", "digits": 2, "unit": "%", "uncertaintyDigits": 4 }
       ],
       "methodology": "按 R = 2.5 m 时的 SPN 拒绝率排名。信号效率采用 13-run triangular cut，R = 2.5 m，时间窗为 0.5 s。± 表示蒙特卡洛统计标准误差。",
+      "en": {
+        "context": "13 runs · 105,852 SPN vertices · 100,000,000 random signals",
+        "entryLabel": "Reconstruction method",
+        "methodology": "Methods are ranked by SPN rejection at R = 2.5 m. Signal efficiency uses a triangular cut over 13 runs with R = 2.5 m and a 0.5 s time window. ± indicates the Monte Carlo standard error."
+      },
       "results": [
         {
           "name": "XMAP",
           "values": { "spn": 84.411253, "signal": 98.345457 },
           "uncertainties": { "signal": 0.00127560491 },
-          "detail": "拒绝 89,351 / 105,852 个 SPN 顶点，保留 98,345,457 / 100,000,000 个随机信号。"
+          "detail": "拒绝 89,351 / 105,852 个 SPN 顶点，保留 98,345,457 / 100,000,000 个随机信号。",
+          "en": {
+            "detail": "Rejected 89,351 of 105,852 SPN vertices and retained 98,345,457 of 100,000,000 random signals."
+          }
         },
         {
           "name": "EDWIN",
           "values": { "spn": 80.222386, "signal": 98.345885 },
           "uncertainties": { "signal": 0.00127544268 },
-          "detail": "拒绝 84,917 / 105,852 个 SPN 顶点，保留 98,345,885 / 100,000,000 个随机信号。"
+          "detail": "拒绝 84,917 / 105,852 个 SPN 顶点，保留 98,345,885 / 100,000,000 个随机信号。",
+          "en": {
+            "detail": "Rejected 84,917 of 105,852 SPN vertices and retained 98,345,885 of 100,000,000 random signals."
+          }
         },
         {
           "name": "AMBER",
           "values": { "spn": 80.044780, "signal": 98.446602 },
           "uncertainties": { "signal": 0.00123663558 },
-          "detail": "拒绝 84,729 / 105,852 个 SPN 顶点，保留 98,446,602 / 100,000,000 个随机信号。"
+          "detail": "拒绝 84,729 / 105,852 个 SPN 顶点，保留 98,446,602 / 100,000,000 个随机信号。",
+          "en": {
+            "detail": "Rejected 84,729 of 105,852 SPN vertices and retained 98,446,602 of 100,000,000 random signals."
+          }
         }
       ]
     }
